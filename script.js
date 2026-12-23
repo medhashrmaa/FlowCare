@@ -9,20 +9,44 @@ const moodTips = {
 
 function selectMood(mood) {
 
-    localStorage.setItem("todayMood", mood);
+    const today = getTodayKey();
+
+    const moodHistory = JSON.parse(
+        localStorage.getItem("moodHistory") || "{}"
+    );
+
+    moodHistory[today] = mood;
+
+    localStorage.setItem(
+        "moodHistory",
+        JSON.stringify(moodHistory)
+    );
 
     document.getElementById("mood-message").innerText =
         "Today's mood: " + mood;
 
     document.getElementById("mood-tip").innerText =
         moodTips[mood];
+
+    if (typeof updateAnalytics === "function") {
+        updateAnalytics();
+    }
 }
 
 // Restore saved mood
-const savedMood = localStorage.getItem("todayMood");
+const moodRecords = JSON.parse(
+    localStorage.getItem("moodHistory") || "{}"
+);
+
+const savedMood = moodRecords[getTodayKey()];
 
 if (savedMood && moodTips[savedMood]) {
-    selectMood(savedMood);
+
+    document.getElementById("mood-message").innerText =
+        "Today's mood: " + savedMood;
+
+    document.getElementById("mood-tip").innerText =
+        moodTips[savedMood];
 }
 function calculateCycle() {
     const lastPeriod = document.getElementById("last-period").value;
@@ -214,6 +238,7 @@ function saveSymptoms() {
 
     document.getElementById("symptom-message").innerText =
         "Today's symptoms saved successfully! 💗";
+        updateAnalytics();
 }
 function loadSymptoms() {
 
@@ -341,3 +366,186 @@ function saveThreshold() {
 document.getElementById("stock-threshold").value = stockThreshold;
 
 displayStock();
+let moodChartInstance;
+let symptomChartInstance;
+let severityChartInstance;
+
+function updateAnalytics() {
+
+    if (typeof Chart === "undefined") {
+        console.warn("Chart.js could not load.");
+        return;
+    }
+
+    const moodHistory = JSON.parse(
+        localStorage.getItem("moodHistory") || "{}"
+    );
+
+    const symptomHistory = JSON.parse(
+        localStorage.getItem("symptomHistory") || "{}"
+    );
+
+    // Count mood frequencies
+
+    const moodCounts = {
+        Happy: 0,
+        Calm: 0,
+        Sad: 0,
+        Irritated: 0,
+        Tired: 0
+    };
+
+    Object.values(moodHistory).forEach(mood => {
+        if (mood in moodCounts) {
+            moodCounts[mood]++;
+        }
+    });
+
+    // Count symptom frequencies
+
+    const symptomCounts = {
+        Cramps: 0,
+        Headache: 0,
+        Bloating: 0,
+        Fatigue: 0,
+        Acne: 0,
+        "Back Pain": 0,
+        Nausea: 0,
+        Cravings: 0
+    };
+
+    Object.values(symptomHistory).forEach(entry => {
+
+        entry.symptoms.forEach(symptom => {
+            if (symptom in symptomCounts) {
+                symptomCounts[symptom]++;
+            }
+        });
+
+    });
+
+    // Convert severity into numerical values
+
+    const severityMap = {
+        None: 0,
+        Mild: 1,
+        Moderate: 2,
+        Severe: 3
+    };
+
+    const dates = Object.keys(symptomHistory).sort();
+
+    const severityValues = dates.map(date =>
+        severityMap[symptomHistory[date].severity]
+    );
+
+    // Remove old charts before updating
+
+    if (moodChartInstance) moodChartInstance.destroy();
+    if (symptomChartInstance) symptomChartInstance.destroy();
+    if (severityChartInstance) severityChartInstance.destroy();
+
+    // Mood pie chart
+
+    moodChartInstance = new Chart(
+        document.getElementById("moodChart"), {
+            type: "doughnut",
+            data: {
+                labels: Object.keys(moodCounts),
+                datasets: [{
+                    data: Object.values(moodCounts),
+                    backgroundColor: [
+                        "#f4c76b",
+                        "#a8d5ba",
+                        "#a9bce8",
+                        "#e99aab",
+                        "#c9b3e8"
+                    ],
+                    borderWidth: 2,
+                    borderColor: "#ffffff"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        }
+    );
+
+    // Symptom bar chart
+
+    symptomChartInstance = new Chart(
+        document.getElementById("symptomChart"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(symptomCounts),
+                datasets: [{
+                    label: "Days Experienced",
+                    data: Object.values(symptomCounts),
+                    backgroundColor: "#d99cbe",
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        }
+    );
+
+    // Severity line chart
+
+    severityChartInstance = new Chart(
+        document.getElementById("severityChart"), {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: "Symptom Severity",
+                    data: severityValues,
+                    borderColor: "#a34d7c",
+                    backgroundColor: "#f2dce9",
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 3,
+                        ticks: {
+                            stepSize: 1,
+                            callback: function(value) {
+                                return [
+                                    "None",
+                                    "Mild",
+                                    "Moderate",
+                                    "Severe"
+                                ][value];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+updateAnalytics();
