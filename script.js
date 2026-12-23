@@ -160,3 +160,184 @@ function changeMonth(direction) {
 }
 
 renderCalendar();
+let selectedSymptoms = [];
+
+function toggleSymptom(button, symptom) {
+
+    if (selectedSymptoms.includes(symptom)) {
+        selectedSymptoms = selectedSymptoms.filter(
+            item => item !== symptom
+        );
+
+        button.classList.remove("selected");
+
+    } else {
+        selectedSymptoms.push(symptom);
+
+        button.classList.add("selected");
+    }
+
+    document.getElementById("symptom-message").innerText = "";
+}
+
+function getTodayKey() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function saveSymptoms() {
+
+    const severity = document.getElementById("severity").value;
+    const notes = document.getElementById("symptom-notes").value;
+
+    const today = getTodayKey();
+
+    const symptomHistory = JSON.parse(
+        localStorage.getItem("symptomHistory") || "{}"
+    );
+
+    symptomHistory[today] = {
+        symptoms: selectedSymptoms,
+        severity: selectedSymptoms.length ? severity : "None",
+        notes: notes
+    };
+
+    localStorage.setItem(
+        "symptomHistory",
+        JSON.stringify(symptomHistory)
+    );
+
+    document.getElementById("symptom-message").innerText =
+        "Today's symptoms saved successfully! 💗";
+}
+function loadSymptoms() {
+
+    const today = getTodayKey();
+
+    const symptomHistory = JSON.parse(
+        localStorage.getItem("symptomHistory") || "{}"
+    );
+
+    const savedData = symptomHistory[today];
+
+    if (savedData) {
+
+        selectedSymptoms = savedData.symptoms;
+
+        document.getElementById("severity").value =
+            savedData.severity === "None"
+            ? "Mild"
+            : savedData.severity;
+
+        document.getElementById("symptom-notes").value =
+            savedData.notes;
+
+        const buttons = document.querySelectorAll(
+            ".symptom-grid button"
+        );
+
+        buttons.forEach(button => {
+
+            selectedSymptoms.forEach(symptom => {
+
+                if (button.innerText.includes(symptom)) {
+                    button.classList.add("selected");
+                }
+
+            });
+
+        });
+
+        document.getElementById("symptom-message").innerText =
+            "Today's saved journal loaded! 🌸";
+    }
+}
+
+loadSymptoms();
+let padStock = Number(localStorage.getItem("padStock") || 0);
+
+let stockThreshold = Number(
+    localStorage.getItem("stockThreshold") || 5
+);
+
+function displayStock() {
+
+    document.getElementById("pad-count").innerText = padStock;
+
+    const status = document.getElementById("stock-status");
+
+    if (padStock === 0) {
+
+        status.innerText = "⚠️ You're out of pads!";
+        status.className = "stock-low";
+
+    } else if (padStock <= stockThreshold) {
+
+        status.innerText = "⚠️ Running low! Time to restock.";
+        status.className = "stock-low";
+
+    } else {
+
+        status.innerText = "✓ Stock is sufficient.";
+        status.className = "stock-good";
+
+    }
+
+    localStorage.setItem("padStock", padStock);
+}
+
+function updateStock(amount) {
+
+    padStock = Math.max(0, padStock + amount);
+
+    displayStock();
+}
+
+function restockPads() {
+
+    const quantity = Number(
+        document.getElementById("restock-quantity").value
+    );
+
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+
+        alert("Please enter a valid whole number!");
+        return;
+    }
+
+    padStock += quantity;
+
+    document.getElementById("restock-quantity").value = "";
+
+    displayStock();
+}
+
+function saveThreshold() {
+
+    const input = document.getElementById("stock-threshold");
+    const threshold = Number(input.value);
+
+    if (input.value === "" ||
+        !Number.isInteger(threshold) ||
+        threshold < 0) {
+
+        alert("Please enter a valid threshold!");
+        input.value = stockThreshold;
+        return;
+    }
+
+    stockThreshold = threshold;
+
+    localStorage.setItem("stockThreshold", stockThreshold);
+
+    displayStock();
+}
+
+document.getElementById("stock-threshold").value = stockThreshold;
+
+displayStock();

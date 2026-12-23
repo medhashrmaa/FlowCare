@@ -89,6 +89,67 @@
     </div>
 
 </section>
+<section class="symptom-section">
+
+    <h2>🌷 Daily Symptom Journal</h2>
+    <p>Listen to your body. How are you feeling today?</p>
+
+    <div class="symptom-grid">
+
+        <button onclick="toggleSymptom(this, 'Cramps')">
+            💢 Cramps
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Headache')">
+            🤕 Headache
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Bloating')">
+            🎈 Bloating
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Fatigue')">
+            😴 Fatigue
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Acne')">
+            🪞 Acne
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Back Pain')">
+            🔙 Back Pain
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Nausea')">
+            🤢 Nausea
+        </button>
+
+        <button onclick="toggleSymptom(this, 'Cravings')">
+            🍫 Cravings
+        </button>
+
+    </div>
+
+    <label for="severity">Overall Symptom Severity</label>
+
+    <select id="severity">
+        <option value="Mild">Mild</option>
+        <option value="Moderate">Moderate</option>
+        <option value="Severe">Severe</option>
+    </select>
+
+    <label for="symptom-notes">Personal Notes</label>
+
+    <textarea id="symptom-notes"
+        placeholder="Write how you're feeling today..."></textarea>
+
+    <button class="save-symptoms" onclick="saveSymptoms()">
+        Save Today's Symptoms
+    </button>
+
+    <p id="symptom-message"></p>
+
+</section>
 
 <section class="mood-section">
     <h2>How are you feeling today? 🌷</h2>
@@ -109,12 +170,63 @@
 </section>
 
 
+<section class="reminder-card">
 
-            <section class="reminder-card">
-                <h2>🛍️ Period Essentials</h2>
-                <p>Don't forget to check your pad stock!</p>
-                <button>Check Stock</button>
-            </section>
+    <h2>🛍️ Period Essentials</h2>
+    <p>Stay prepared for your next cycle.</p>
+
+    <div class="stock-container">
+
+        <p>Available Sanitary Pads</p>
+
+        <div class="stock-counter">
+
+            <button onclick="updateStock(-1)">−</button>
+
+            <h1 id="pad-count">0</h1>
+
+            <button onclick="updateStock(1)">+</button>
+
+        </div>
+
+        <p>Pads Remaining</p>
+
+        <p id="stock-status"></p>
+
+    </div>
+
+    <label for="restock-quantity">Restock Quantity</label>
+
+    <div class="restock-container">
+
+        <input type="number" id="restock-quantity"
+            placeholder="Enter quantity" min="1">
+
+        <button onclick="restockPads()">Add Stock</button>
+
+    </div>
+
+    <label for="stock-threshold">Low Stock Reminder Threshold</label>
+
+    <input type="number" id="stock-threshold"
+        value="5" min="0" onchange="saveThreshold()">
+
+    <div class="shopping-section">
+
+        <h3>Shop Your Essentials</h3>
+
+        <a href="https://blinkit.com"
+            target="_blank" rel="noopener noreferrer">Blinkit ↗</a>
+
+        <a href="https://www.zeptonow.com"
+            target="_blank" rel="noopener noreferrer">Zepto ↗</a>
+
+        <a href="https://www.amazon.in"
+            target="_blank" rel="noopener noreferrer">Amazon ↗</a>
+
+    </div>
+
+</section>
 
         </main>
 
