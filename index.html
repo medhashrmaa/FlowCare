@@ -36,10 +36,59 @@
             </header>
 
             <section class="cycle-card">
-                <h2>Your Cycle Overview</h2>
-                <h1>12 Days</h1>
-                <p>Estimated until your next period</p>
-            </section>
+    <h2>Your Cycle Overview 🌸</h2>
+    <h1 id="days-remaining">-- Days</h1>
+    <p id="next-period">Enter your cycle details</p>
+</section>
+
+<section class="cycle-form">
+    <h2>Track Your Period</h2>
+
+    <label>Last Period Start Date</label>
+    <input type="date" id="last-period">
+
+    <label>Average Cycle Length (Days)</label>
+    <input type="number" id="cycle-length" value="28" min="1">
+
+    <label>Period Duration (Days)</label>
+    <input type="number" id="period-duration" value="5" min="1">
+
+    <button onclick="calculateCycle(); renderCalendar();">
+        Calculate My Cycle
+    </button>
+
+    <p id="cycle-result"></p>
+</section>
+<section class="calendar-section">
+
+    <h2>🌸 My Cycle Calendar</h2>
+
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">❮</button>
+
+        <h3 id="month-year"></h3>
+
+        <button onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendar-days"></div>
+
+    <div class="calendar-legend">
+        <span>🔴 Logged Period</span>
+        <span>🌸 Predicted Period</span>
+    </div>
+
+</section>
 
 <section class="mood-section">
     <h2>How are you feeling today? 🌷</h2>
