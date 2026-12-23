@@ -99,3 +99,25 @@ button:hover {
 .reminder-card p {
     margin: 15px 0;
 }
+
+.mood-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff1f7;
+    border-radius: 15px;
+}
+
+.mood-result h3 {
+    color: #a34d7c;
+    margin-bottom: 10px;
+}
+
+.mood-result p {
+    color: #80677a;
+    line-height: 1.6;
+}
+
+.moods button:focus {
+    outline: 2px solid #a34d7c;
+    background: #e7bfd5;
+}
