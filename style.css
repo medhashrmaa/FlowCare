@@ -1,0 +1,101 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f8;
+    color: #493849;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #f2dce9;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+    color: #a34d7c;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #65465b;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #e7bfd5;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #947a8c;
+}
+
+.cycle-card {
+    background: linear-gradient(135deg, #e9b9d2, #d8c1ef);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    color: #493849;
+}
+
+.cycle-card h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.mood-section,
+.reminder-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #f4d9e8;
+    color: #65465b;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e7bfd5;
+}
+
+.reminder-card p {
+    margin: 15px 0;
+}

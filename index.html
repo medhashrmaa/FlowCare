@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCare | Wellness Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>🌸 FlowCare</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Cycle</a>
+                <a href="#">Mood Tracker</a>
+                <a href="#">Symptoms</a>
+                <a href="#">Wellness</a>
+            </nav>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <header>
+                <h1>Hello, Beautiful! 🌷</h1>
+                <p>Your health, your rhythm, your care.</p>
+            </header>
+
+            <section class="cycle-card">
+                <h2>Your Cycle Overview</h2>
+                <h1>12 Days</h1>
+                <p>Estimated until your next period</p>
+            </section>
+
+            <section class="mood-section">
+                <h2>How are you feeling today?</h2>
+
+                <div class="moods">
+                   
+    <button onclick="selectMood('Happy')">😊 Happy</button>
+    <button onclick="selectMood('Calm')">🥰 Calm</button>
+    <button onclick="selectMood('Sad')">😔 Sad</button>
+    <button onclick="selectMood('Irritated')">😡 Irritated</button>
+    <button onclick="selectMood('Tired')">😴 Tired</button>
+</div>
+
+<p id="mood-message">Your mood will appear here.</p>
+                
+            </section>
+
+            <section class="reminder-card">
+                <h2>🛍️ Period Essentials</h2>
+                <p>Don't forget to check your pad stock!</p>
+                <button>Check Stock</button>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
