@@ -549,3 +549,168 @@ function updateAnalytics() {
 }
 
 updateAnalytics();
+const phaseData = {
+
+    menstrual: {
+        name: "Menstrual Phase 🌸",
+        color: "#f2c5d5",
+        description: "Your estimated menstrual bleeding window.",
+        nutrition: "Include iron-rich foods like lentils, beans and leafy vegetables.",
+        movement: "Try gentle stretching or walking if comfortable.",
+        hydration: "Drink water regularly.",
+        selfcare: "Rest when needed and try a warm compress for cramps."
+    },
+
+    follicular: {
+        name: "Follicular Phase 🌱",
+        color: "#e7d8f3",
+        description: "Your body may be preparing for ovulation.",
+        nutrition: "Enjoy balanced meals with protein and vegetables.",
+        movement: "Try exercise that matches your energy levels.",
+        hydration: "Stay hydrated throughout the day.",
+        selfcare: "Maintain a consistent sleep routine."
+    },
+
+    ovulatory: {
+        name: "Estimated Ovulatory Window 🌼",
+        color: "#d9eddf",
+        description: "Ovulation may occur around this time, but cannot be confirmed by calendar dates.",
+        nutrition: "Enjoy a variety of fruits, vegetables and protein sources.",
+        movement: "Stay active according to your comfort.",
+        hydration: "Drink water regularly, especially during exercise.",
+        selfcare: "Pay attention to how your body feels."
+    },
+
+    luteal: {
+        name: "Luteal Phase 🌙",
+        color: "#ded0ed",
+        description: "Your body may be approaching its next menstrual period.",
+        nutrition: "Include whole grains, nuts and balanced meals.",
+        movement: "Try walking, yoga or comfortable exercise.",
+        hydration: "Maintain regular water intake.",
+        selfcare: "Prioritize sleep, relaxation and stress management."
+    }
+
+};
+function updateCyclePhase() {
+
+    const lastPeriod = localStorage.getItem("lastPeriod");
+
+    const cycleLength = Number(
+        localStorage.getItem("cycleLength")
+    );
+
+    const duration = Number(
+        localStorage.getItem("periodDuration")
+    );
+
+    if (!lastPeriod || cycleLength <= 0 || duration <= 0) {
+        return;
+    }
+
+    const startDate = new Date(lastPeriod + "T00:00:00");
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const cycleDay = Math.round(
+        (today - startDate) / (1000 * 60 * 60 * 24)
+    ) + 1;
+
+    if (cycleDay > cycleLength || cycleDay < 1) {
+
+        document.getElementById("phase-name").innerText =
+            "Cycle Details Need Updating";
+
+        document.getElementById("cycle-day").innerText =
+            "Please update your latest period start date.";
+
+        document.getElementById("cycle-progress-bar").style.width =
+            "0%";
+
+        document.getElementById("phase-description").innerText =
+            "A new cycle phase cannot be estimated yet.";
+
+        ["nutrition", "movement", "hydration", "selfcare"]
+            .forEach(tip => {
+                document.getElementById(tip + "-tip").innerText =
+                    "Awaiting updated cycle details.";
+            });
+
+        return;
+    }
+
+    const estimatedOvulation = cycleLength - 14;
+
+    let phase;
+
+    if (cycleDay <= duration) {
+
+        phase = "menstrual";
+
+    } else if (estimatedOvulation <= duration) {
+
+        document.getElementById("phase-name").innerText =
+            "Phase Uncertain";
+
+        document.getElementById("cycle-day").innerText =
+            "Cycle Day " + cycleDay;
+
+        document.getElementById("phase-description").innerText =
+            "The entered cycle details do not support this estimation model.";
+
+        document.getElementById("cycle-progress-bar").style.width =
+            (cycleDay / cycleLength) * 100 + "%";
+
+        ["nutrition", "movement", "hydration", "selfcare"]
+            .forEach(tip => {
+                document.getElementById(tip + "-tip").innerText =
+                    "Phase-specific suggestions unavailable.";
+            });
+
+        return;
+
+    } else if (cycleDay < estimatedOvulation - 1) {
+
+        phase = "follicular";
+
+    } else if (cycleDay <= estimatedOvulation + 1) {
+
+        phase = "ovulatory";
+
+    } else {
+
+        phase = "luteal";
+
+    }
+
+    const data = phaseData[phase];
+
+    document.getElementById("phase-name").innerText = data.name;
+
+    document.getElementById("cycle-day").innerText =
+        "Day " + cycleDay + " of your " + cycleLength + "-day cycle";
+
+    document.getElementById("phase-description").innerText =
+        data.description;
+
+    document.getElementById("phase-card").style.background =
+        data.color;
+
+    document.getElementById("cycle-progress-bar").style.width =
+        (cycleDay / cycleLength) * 100 + "%";
+
+    document.getElementById("nutrition-tip").innerText =
+        data.nutrition;
+
+    document.getElementById("movement-tip").innerText =
+        data.movement;
+
+    document.getElementById("hydration-tip").innerText =
+        data.hydration;
+
+    document.getElementById("selfcare-tip").innerText =
+        data.selfcare;
+}
+
+updateCyclePhase();

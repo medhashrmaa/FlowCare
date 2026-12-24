@@ -374,3 +374,82 @@ button:hover {
 .shopping-section a:hover {
     background: #e7bfd5;
 }
+.phase-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.phase-section h2 {
+    color: #a34d7c;
+    margin-bottom: 20px;
+}
+
+.phase-card {
+    background: #e7d8f3;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    transition: background 0.4s ease;
+}
+
+.phase-card h2 {
+    font-size: 30px;
+    margin: 15px 0;
+    color: #65465b;
+}
+
+.phase-card p {
+    line-height: 1.6;
+}
+
+.cycle-progress {
+    width: 100%;
+    height: 10px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#cycle-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #a34d7c;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.wellness-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(220px, 100%), 1fr)
+    );
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.wellness-card {
+    background: #fff5f8;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.wellness-card h3 {
+    color: #a34d7c;
+    margin-bottom: 12px;
+}
+
+.wellness-card p {
+    color: #65465b;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.phase-disclaimer {
+    font-size: 12px;
+    color: #947a8c;
+    margin-top: 20px;
+    line-height: 1.6;
+}

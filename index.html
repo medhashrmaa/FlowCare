@@ -53,11 +53,63 @@
     <label>Period Duration (Days)</label>
     <input type="number" id="period-duration" value="5" min="1">
 
-    <button onclick="calculateCycle(); renderCalendar();">
+    <button onclick="calculateCycle(); renderCalendar(); updateCyclePhase();"></button>
         Calculate My Cycle
     </button>
 
     <p id="cycle-result"></p>
+</section>
+<section class="phase-section">
+
+    <h2>🌙 Understand Your Cycle</h2>
+
+    <div class="phase-card" id="phase-card">
+
+        <p>Your Estimated Current Phase</p>
+
+        <h2 id="phase-name">Not Calculated Yet</h2>
+
+        <p id="cycle-day">Enter your cycle details first.</p>
+
+        <div class="cycle-progress">
+            <div id="cycle-progress-bar"></div>
+        </div>
+
+        <p id="phase-description"></p>
+
+    </div>
+
+    <h3>Personalized Wellness Suggestions</h3>
+
+    <div class="wellness-grid">
+
+        <div class="wellness-card">
+            <h3>🥗 Nutrition</h3>
+            <p id="nutrition-tip">Awaiting cycle details.</p>
+        </div>
+
+        <div class="wellness-card">
+            <h3>🧘 Movement</h3>
+            <p id="movement-tip">Awaiting cycle details.</p>
+        </div>
+
+        <div class="wellness-card">
+            <h3>💧 Hydration</h3>
+            <p id="hydration-tip">Awaiting cycle details.</p>
+        </div>
+
+        <div class="wellness-card">
+            <h3>💗 Self-care</h3>
+            <p id="selfcare-tip">Awaiting cycle details.</p>
+        </div>
+
+    </div>
+
+    <p class="phase-disclaimer">
+        Cycle phases are estimates and should not be used
+        for contraception or medical diagnosis.
+    </p>
+
 </section>
 <section class="calendar-section">
 
