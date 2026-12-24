@@ -714,3 +714,67 @@ function updateCyclePhase() {
 }
 
 updateCyclePhase();
+const pages = {
+
+    dashboard: [
+        "cycle-overview",
+        "mood-page",
+        "essentials-page"
+    ],
+
+    cycle: [
+        "cycle-overview",
+        "cycle-page",
+        "calendar-page"
+    ],
+
+    mood: ["mood-page"],
+
+    symptoms: ["symptoms-page"],
+
+    essentials: ["essentials-page"],
+
+    analytics: ["analytics-page"],
+
+    wellness: ["wellness-page"]
+
+};
+
+function showPage(pageName, clickedLink) {
+
+    if (!pages[pageName]) return;
+
+    const sections = document.querySelectorAll(
+        ".main-content > section"
+    );
+
+    sections.forEach(section => {
+        section.classList.add("hidden-page");
+    });
+
+    pages[pageName].forEach(id => {
+
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.classList.remove("hidden-page");
+        }
+
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    }
+
+    if (pageName === "analytics") {
+        updateAnalytics();
+    }
+
+    window.scrollTo(0, 0);
+}
+
+showPage("dashboard", document.querySelector("nav a"));

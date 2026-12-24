@@ -453,3 +453,28 @@ button:hover {
     margin-top: 20px;
     line-height: 1.6;
 }
+.hidden-page {
+    display: none !important;
+}
+
+nav a {
+    transition: background 0.2s ease;
+}
+
+nav a.active {
+    background: #e7bfd5;
+    color: #a34d7c;
+    font-weight: bold;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.main-content {
+    min-width: 0;
+}
