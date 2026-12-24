@@ -478,3 +478,191 @@ nav a.active {
 .main-content {
     min-width: 0;
 }
+:root {
+    --primary: #a34d7c;
+    --primary-light: #f2dce9;
+    --lavender: #e7d8f3;
+    --background: #fff5f8;
+    --text: #493849;
+    --muted: #80677a;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(163, 77, 124, 0.08);
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.main-content {
+    padding: 35px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    background: linear-gradient(
+        180deg, #f2dce9, #e7d8f3
+    );
+    border-right: 1px solid #ead5e5;
+}
+
+.main-content > section {
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.35s ease;
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(163, 77, 124, 0.12);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #d99cbe;
+    border-color: var(--primary);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@media screen and (max-width: 900px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+        margin-bottom: 0;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .main-content > section {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .cycle-card h1 {
+        font-size: 36px;
+    }
+
+    .phase-card h2 {
+        font-size: 23px;
+    }
+
+    .calendar-day {
+        padding: 10px 2px;
+        font-size: 13px;
+    }
+
+    .calendar-weekdays {
+        font-size: 11px;
+    }
+
+    .calendar-weekdays,
+    #calendar-days {
+        gap: 4px;
+    }
+
+    .symptom-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wellness-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .restock-container {
+        flex-direction: column;
+    }
+
+    .chart-wrapper {
+        height: 230px;
+    }
+
+    .stock-counter h1 {
+        font-size: 42px;
+    }
+}

@@ -1,11 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FlowCare | Wellness Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -66,13 +73,13 @@
                 <p>Your health, your rhythm, your care.</p>
             </header>
 
-            <section class="cycle-card">
+            <section class="cycle-card" id="cycle-overview">
     <h2>Your Cycle Overview 🌸</h2>
     <h1 id="days-remaining">-- Days</h1>
     <p id="next-period">Enter your cycle details</p>
 </section>
 
-<section class="cycle-form">
+<section class="cycle-form" id="cycle-page">
     <h2>Track Your Period</h2>
 
     <label>Last Period Start Date</label>
@@ -90,7 +97,7 @@
 
     <p id="cycle-result"></p>
 </section>
-<section class="phase-section">
+<section class="phase-section" id="wellness-page">
 
     <h2>🌙 Understand Your Cycle</h2>
 
@@ -142,7 +149,7 @@
     </p>
 
 </section>
-<section class="calendar-section">
+<section class="calendar-section" id="calendar-page">
 
     <h2>🌸 My Cycle Calendar</h2>
 
@@ -172,7 +179,7 @@
     </div>
 
 </section>
-<section class="symptom-section">
+<section class="symptom-section" id="symptoms-page">
 
     <h2>🌷 Daily Symptom Journal</h2>
     <p>Listen to your body. How are you feeling today?</p>
@@ -234,7 +241,7 @@
 
 </section>
 
-<section class="mood-section">
+<section class="mood-section" id="mood-page">
     <h2>How are you feeling today? 🌷</h2>
     <p>Select your current mood.</p>
 
@@ -253,7 +260,7 @@
 </section>
 
 
-<section class="reminder-card">
+<section class="reminder-card" id="essentials-page">
 
     <h2>🛍️ Period Essentials</h2>
     <p>Stay prepared for your next cycle.</p>
@@ -310,7 +317,7 @@
     </div>
 
 </section>
-<section class="analytics-section">
+<section class="analytics-section" id="analytics-page">
 
     <h2>📊 Your Wellness Insights</h2>
 

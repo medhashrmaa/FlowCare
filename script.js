@@ -771,8 +771,10 @@ function showPage(pageName, clickedLink) {
     }
 
     if (pageName === "analytics") {
+    setTimeout(() => {
         updateAnalytics();
-    }
+    }, 100);
+}
 
     window.scrollTo(0, 0);
 }
